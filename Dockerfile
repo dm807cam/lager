@@ -12,6 +12,9 @@ FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package*.json ./
+# The base image is rebuilt only every few days or weeks: take the Debian security updates that came out since, so a
+# fix in bookworm-security (zlib, zstd, PAM ...) reaches the image with the next build instead of waiting for upstream.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 # npm is needed only to install the dependencies: remove it (and npx, corepack, yarn) so the runtime image does not carry
 # their own bundled packages, which scanners flag and Lager never runs.
 RUN npm ci --omit=dev && npm cache clean --force \
