@@ -9,6 +9,14 @@ COPY assets ./assets
 RUN npm run build
 
 FROM node:24-slim
+# The base image is rebuilt only every few days or weeks: take the Debian security updates that came out since, so a
+# fix in the Debian security archive (zlib, zstd, PAM ...) reaches the image with the next build instead of waiting for
+# upstream. CI passes a new DEBIAN_UPDATES value on every run, so the build cache never keeps an old copy of this layer.
+ARG DEBIAN_UPDATES=none
+RUN DEBIAN_FRONTEND=noninteractive apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --with-new-pkgs --no-install-recommends \
+     -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package*.json ./

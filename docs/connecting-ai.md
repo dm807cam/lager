@@ -26,7 +26,7 @@ There are two ways to sign in:
 
 ## ChatGPT
 
-ChatGPT adds custom MCP servers on the web without developer mode; you confirm a risk warning for each server instead. In Business, Enterprise and Edu workspaces only admins and owners may add one, unless an admin grants the permission **Create plugins with MCPs** to members:
+ChatGPT adds custom MCP servers on the web without developer mode; you confirm a risk warning for each server instead. In Business workspaces only admins and owners may add one; in Enterprise and Edu workspaces admins can also give selected members the permission to add one (only admins and owners publish it to the workspace):
 
 1. Open **Plugins** in ChatGPT (chatgpt.com/plugins), click **+** and choose **Add custom MCP server**.
 2. Enter a name, `https://lager.example.com/mcp` as the server URL and OAuth as the authentication, then create it as a plugin.
