@@ -26,7 +26,7 @@ There are two ways to sign in:
 
 ## ChatGPT
 
-ChatGPT adds custom MCP servers on the web without developer mode; you confirm a risk warning for each server instead. In Business, Enterprise and Edu workspaces only admins and owners may add one, unless an admin grants the permission **Create plugins with MCPs** to members:
+ChatGPT adds custom MCP servers on the web without developer mode; you confirm a risk warning for each server instead. In Business workspaces only admins and owners may add one; in Enterprise and Edu workspaces admins can also give selected members the permission to add one (only admins and owners publish it to the workspace):
 
 1. Open **Plugins** in ChatGPT (chatgpt.com/plugins), click **+** and choose **Add custom MCP server**.
 2. Enter a name, `https://lager.example.com/mcp` as the server URL and OAuth as the authentication, then create it as a plugin.
@@ -61,7 +61,7 @@ Run **MCP: Add Server** from the command palette, choose **HTTP**, enter `https:
 }
 ```
 
-Sign in when VS Code asks. Use an agent that can make changes, such as **Agent**, and check that Lager's tools are turned on (the **Tools** tab of the Agent Customizations editor, or `#` in the chat input). An older `.vscode/mcp.json` with a `servers` key still works with VS Code's Local harness, which VS Code has deprecated and will remove in February 2027.
+Sign in when VS Code asks. Use an agent that can make changes, such as **Agent**, and check that Lager's tools are turned on in the **Tools** tab of the Agent Customizations editor (**Chat: Open Customizations**). Typing `#` in the chat input asks for one of Lager's tools in a single prompt. An older `.vscode/mcp.json` with a `servers` key still works with VS Code's Local harness, which VS Code has deprecated and will remove in February 2027.
 
 ## Gemini CLI
 

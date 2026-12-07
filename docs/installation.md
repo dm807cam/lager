@@ -96,6 +96,14 @@ docker compose up -d --build
 
 This builds the image from the checked-out source. To use a published image instead, see [Published images](#published-images).
 
+To update a self-built image, pull the source and rebuild with a fresh base image and the Debian security updates that came out since your last build. `DEBIAN_UPDATES` must differ from the last build, otherwise Docker reuses the cached layer:
+
+```sh
+git pull
+docker compose build --pull --build-arg DEBIAN_UPDATES="$(date +%s)"
+docker compose up -d
+```
+
 The container listens on port 8080 and is reachable only from the machine itself (`127.0.0.1:8080`): a reverse proxy with TLS belongs in front of it. If the proxy runs on another machine or in another Docker network, change the `ports` line in `docker-compose.yml` (for example to `"8080:8080"`) and protect the port with a firewall so nobody can reach Lager around the proxy.
 
 Everything is stored in the named Docker volume `lager-data`. If you prefer a directory next to the Compose file, replace `"lager-data:/data"` with `"./data:/data"`, remove the `volumes:` section at the end, and create the directory beforehand with suitable permissions, because the container runs as user `node` (UID 1000):

@@ -75,6 +75,8 @@ jobs:
           tags: lager:ci
           cache-from: type=gha,scope=ci
           cache-to: type=gha,mode=max,scope=ci
+          # A new value on every run makes the image take the Debian security updates published since the last build.
+          build-args: DEBIAN_UPDATES=${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Smoke test
         run: |
@@ -190,6 +192,8 @@ jobs:
           annotations: ${{ steps.meta.outputs.annotations }}
           cache-from: type=gha,scope=publish
           cache-to: type=gha,mode=max,scope=publish
+          # A new value on every run makes the image take the Debian security updates published since the last build.
+          build-args: DEBIAN_UPDATES=${{ github.run_id }}-${{ github.run_attempt }}
           provenance: true
           sbom: true
 
