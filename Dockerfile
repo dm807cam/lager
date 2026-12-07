@@ -13,8 +13,8 @@ FROM node:24-slim
 # fix in the Debian security archive (zlib, zstd, PAM ...) reaches the image with the next build instead of waiting for
 # upstream. CI passes a new DEBIAN_UPDATES value on every run, so the build cache never keeps an old copy of this layer.
 ARG DEBIAN_UPDATES=none
-RUN DEBIAN_FRONTEND=noninteractive apt-get update \
-  && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --with-new-pkgs --no-install-recommends \
+RUN DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 update \
+  && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 upgrade -y --with-new-pkgs --no-install-recommends \
      -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
   && rm -rf /var/lib/apt/lists/*
 WORKDIR /app

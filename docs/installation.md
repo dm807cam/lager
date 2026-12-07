@@ -96,11 +96,11 @@ docker compose up -d --build
 
 This builds the image from the checked-out source. To use a published image instead, see [Published images](#published-images).
 
-To update a self-built image, pull the source and rebuild with a fresh base image and the Debian security updates that came out since your last build (otherwise Docker reuses the cached layer):
+To update a self-built image, pull the source and rebuild with a fresh base image and the Debian security updates that came out since your last build. `DEBIAN_UPDATES` must differ from the last build, otherwise Docker reuses the cached layer:
 
 ```sh
 git pull
-docker compose build --pull --build-arg DEBIAN_UPDATES="$(date +%F)"
+docker compose build --pull --build-arg DEBIAN_UPDATES="$(date +%s)"
 docker compose up -d
 ```
 
